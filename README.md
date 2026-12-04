@@ -12,11 +12,11 @@ This repository holds a search against the published record table, the best conf
 - Amore and Zarate, "Thomson problem in the disk" ([arXiv 2307.15683](https://arxiv.org/abs/2307.15683)), data on [Zenodo 10.5281/zenodo.8193226](https://zenodo.org/records/8193226) (`supplementaldata.tar`, md5 `fe3563d5a07c94da3e032b5021b5c4ac`). It gives coordinates for every N up to 330.
 - The only follow-up, [arXiv 2609.20777](https://arxiv.org/abs/2609.20777) (Sep 2026), which reports lower energies at N = 60, 61, 92 and 99.
 
-## Results so far (N = 15–69, plus 92 and 99; December 2026)
+## Results so far (N = 15–100; December 2026)
 
-**Every record was matched.** The search reached the published energy at every N tried and was never worse by more than 6 × 10⁻¹².
+**Every record was matched.** The search reached the published energy at all 86 sizes tried and was never worse by more than 2 × 10⁻¹¹, which is rounding level.
 
-**Lower minima at eight sizes.** Each is a different arrangement from the published one: the sorted distances of the interior charges from the centre differ by 5 × 10⁻⁵ to 2.5 × 10⁻³. Each beats the published configuration even after that configuration has been relaxed further with the same code.
+**Lower minima at 18 sizes.** Each is a different arrangement from the published one: the sorted distances of the interior charges from the centre differ by 4 × 10⁻⁵ to 2.5 × 10⁻³. Each beats the published configuration even after that configuration has been relaxed further with the same code.
 
 | N | charges on the rim | energy (this repo) | lower than the published configuration by |
 |---|---|---|---|
@@ -28,6 +28,16 @@ This repository holds a search against the published record table, the best conf
 | 64 | 41 | 2478.9809738249 | 2.6 × 10⁻⁹ |
 | 65 | 42 | 2562.5684588530 | 2.1 × 10⁻⁹ |
 | 66 | 42 | 2647.4780506138 | 5.2 × 10⁻⁹ |
+| 71 | 44 | 3093.5795974017 | 2.1 × 10⁻⁸ |
+| 72 | 45 | 3187.0853661997 | 5.7 × 10⁻⁸ |
+| 76 | 47 | 3575.2077399575 | 1.3 × 10⁻⁸ |
+| 77 | 47 | 3675.7938152291 | 1.9 × 10⁻⁹ |
+| 82 | 49 | 4200.5465154753 | 4.5 × 10⁻⁸ |
+| 83 | 49 | 4309.8590222549 | 1.1 × 10⁻⁸ |
+| 85 | 50 | 4532.7613222110 | 1.2 × 10⁻⁷ |
+| 86 | 51 | 4646.3750800598 | 2.0 × 10⁻⁹ |
+| 89 | 52 | 4995.9138751611 | 9.6 × 10⁻⁹ |
+| 93 | 54 | 5482.1252667876 | 7.3 × 10⁻⁹ |
 
 These gains are very small, a relative change of 10⁻¹² to 4 × 10⁻¹¹. The landscape has many nearly equal minima, and these are slightly lower neighbours of the published ones. They are the same size as the improvements reported in arXiv 2609.20777.
 
@@ -58,7 +68,7 @@ python verify.py configs/disk_N54.txt
 
 ## Status
 
-Searching continues for N = 70–200; this README will be updated. The published coordinates are not redistributed here; get them from Zenodo.
+Searching continues for N = 101–200; this README will be updated. The published coordinates are not redistributed here; get them from Zenodo.
 
 The search code and checker were written with Claude (Anthropic) and run under my direction. The numbers above come from the checker, not from the search.
 
