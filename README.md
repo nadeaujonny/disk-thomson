@@ -5,70 +5,52 @@ Where should N equal point charges sit inside a disk so that their total electro
 - **Energy:** E = sum over all pairs of 1/distance.
 - **Constraint:** every charge lies in the closed unit disk.
 
-This repository holds a search against the published record table, the best configurations it found, and a standalone checker for any of them.
+This repository holds an independent search against the published record table, the configurations it found, and a standalone checker for any of them.
 
 **Records compared against**
 
 - Amore and Zarate, "Thomson problem in the disk" ([arXiv 2307.15683](https://arxiv.org/abs/2307.15683)), data on [Zenodo 10.5281/zenodo.8193226](https://zenodo.org/records/8193226) (`supplementaldata.tar`, md5 `fe3563d5a07c94da3e032b5021b5c4ac`). It gives coordinates for every N up to 330.
 - The only follow-up, [arXiv 2609.20777](https://arxiv.org/abs/2609.20777) (Sep 2026), which reports lower energies at N = 60, 61, 92 and 99.
 
-## Results so far (N = 15–100; December 2026)
+## Results (N = 15–100; December 2026)
 
-**Every record was matched.** The search reached the published energy at all 86 sizes tried and was never worse by more than 2 × 10⁻¹¹, which is rounding level.
+> **Correction (4 December 2026).** An earlier version of this repository reported lower minima than the published records at 18 sizes (41, 51, 54, 55, 58, 64, 65, 66, 71, 72, 76, 77, 82, 83, 85, 86, 89, 93). **They are not real.** Those gains came from comparing against published configurations that our quasi-Newton polish had not fully relaxed. Finishing both sides with Newton's method (exact Hessian, `search/newton_disk.py`) brings every one of them to the same energy as the published configuration. The same applies to my earlier statement that arXiv 2609.20777's N = 99 configuration is a new minimum: it is the 2023 configuration, relaxed further.
 
-**Lower minima at 18 sizes.** Each is a different arrangement from the published one: the sorted distances of the interior charges from the centre differ by 4 × 10⁻⁵ to 2.5 × 10⁻³. Each beats the published configuration even after that configuration has been relaxed further with the same code.
+**Every published record was reproduced, and none was improved.** At all 86 sizes the search found the published arrangement: the same number of rim charges and, after both are relaxed to a true minimum, the same energy. Where both converge fully (68 sizes), the energies agree to within 1.1 × 10⁻¹²; at the other 18, where the minimum is so flat that one side stops short, to within 8 × 10⁻¹⁰.
 
-| N | charges on the rim | energy (this repo) | lower than the published configuration by |
-|---|---|---|---|
-| 41 | 30 | 949.8515804042 | 2.4 × 10⁻⁹ |
-| 51 | 35 | 1523.2091960777 | 8.1 × 10⁻⁹ |
-| 54 | 36 | 1722.6842268868 | 6.7 × 10⁻⁸ |
-| 55 | 37 | 1791.9736685654 | 3.2 × 10⁻⁹ |
-| 58 | 38 | 2008.0682086172 | 6.2 × 10⁻⁹ |
-| 64 | 41 | 2478.9809738249 | 2.6 × 10⁻⁹ |
-| 65 | 42 | 2562.5684588530 | 2.1 × 10⁻⁹ |
-| 66 | 42 | 2647.4780506138 | 5.2 × 10⁻⁹ |
-| 71 | 44 | 3093.5795974017 | 2.1 × 10⁻⁸ |
-| 72 | 45 | 3187.0853661997 | 5.7 × 10⁻⁸ |
-| 76 | 47 | 3575.2077399575 | 1.3 × 10⁻⁸ |
-| 77 | 47 | 3675.7938152291 | 1.9 × 10⁻⁹ |
-| 82 | 49 | 4200.5465154753 | 4.5 × 10⁻⁸ |
-| 83 | 49 | 4309.8590222549 | 1.1 × 10⁻⁸ |
-| 85 | 50 | 4532.7613222110 | 1.2 × 10⁻⁷ |
-| 86 | 51 | 4646.3750800598 | 2.0 × 10⁻⁹ |
-| 89 | 52 | 4995.9138751611 | 9.6 × 10⁻⁹ |
-| 93 | 54 | 5482.1252667876 | 7.3 × 10⁻⁹ |
+**On arXiv 2609.20777.** Its lower energies at N = 60, 61, 92 and 99 are all what you get by relaxing the 2023 coordinates more tightly (the published files are slightly under-converged, by up to 3 × 10⁻⁷). They are the same arrangements, not new ones.
 
-These gains are very small, a relative change of 10⁻¹² to 4 × 10⁻¹¹. The landscape has many nearly equal minima, and these are slightly lower neighbours of the published ones. They are the same size as the improvements reported in arXiv 2609.20777.
+**N = 70–200, random starts.** A separate search that used no published coordinates as seeds reached the published energy (within 10⁻⁶) at 123 of 131 sizes. Wherever it looked lower, full Newton relaxation of both sides removed the difference, except at N = 105, where the published file does not relax cleanly to a minimum; that case is unresolved.
 
-**On arXiv 2609.20777.** Its lower energies at N = 60, 61 and 92 match what you get by relaxing the 2023 coordinates more tightly. The published file is slightly under-converged, by up to 3 × 10⁻⁷ at N = 92. So they are the same arrangements, not new ones. Its N = 99 configuration is a genuinely different, lower minimum, and this search finds it too (E = 6254.8302908307).
+The full table is `results/disk_thomson_results.csv`: the energy of each published file, the published configuration and ours each relaxed to a minimum with Newton's method, their difference, and the largest remaining gradient component on each side.
 
-The full table, with the energy of each published file, the re-relaxed published configuration, and this search's best, is `results/disk_thomson_results.csv`.
+**Lesson.** On this landscape, differences below about 10⁻⁷ mean nothing until both configurations are converged to machine precision. Comparing two configurations with an optimizer that stops early can manufacture improvements.
 
 ## Check it yourself
 
 ```
-python verify.py configs/disk_N54.txt
+python verify.py configs/disk_N85.txt
 ```
 
 `verify.py` uses only the Python standard library. It computes the energy in 40-digit decimal arithmetic from the coordinates exactly as written. Charges within 10⁻¹² of the circle are placed exactly on it, and every other charge is confirmed strictly inside. Every number above was produced this way.
 
 ## Files
 
-- `configs/disk_N<N>.txt`: the best configuration found for each N, one `x y` line per charge.
+- `configs/disk_N<N>.txt`: the configuration found for each N, relaxed with Newton's method, one `x y` line per charge.
 - `results/disk_thomson_results.csv`: one row per N. Columns:
-  - `E_2023_file`: energy of the published coordinates.
-  - `E_2023_repolished`: the same configuration relaxed further.
-  - `E_ours`: this search's best.
-  - `gain_vs_repolished`: how much lower `E_ours` is.
-  - `structure_diff`: 0 when the two configurations are the same arrangement.
+  - `E_2023_file`: energy of the published coordinates as given.
+  - `E_2023_newton`: the published configuration relaxed to a minimum with Newton's method.
+  - `E_ours_newton`: this search's configuration, relaxed the same way.
+  - `diff`: `E_ours_newton` − `E_2023_newton`.
+  - `max_grad_2023`, `max_grad_ours`: largest remaining gradient component (below 10⁻⁹ means fully converged).
 - `search/disk_bh2.py`: the search. Basin hopping, in which charges are repeatedly kicked and then relaxed to the nearest minimum. Charges are written in polar form with the radius limited to [−1, 1], so the optimizer moves them onto the rim by itself and the number of rim charges is not fixed in advance. Each N gets one chain started from the published configuration and two from random starts, 150 kicks each. A final polish holds the rim charges on the circle.
 - `search/disk_bh_v1.py`: the first version, which fixes the rim count in advance. Used for N = 15–37.
+- `search/newton_disk.py`: Newton's-method finisher with the exact gradient and Hessian, used for every comparison above.
 - `verify.py`: the checker.
 
 ## Status
 
-Searching continues for N = 101–200; this README will be updated. The published coordinates are not redistributed here; get them from Zenodo.
+The published coordinates are not redistributed here; get them from Zenodo.
 
 The search code and checker were written with Claude (Anthropic) and run under my direction. The numbers above come from the checker, not from the search.
 
